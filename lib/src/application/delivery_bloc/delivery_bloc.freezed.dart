@@ -137,7 +137,7 @@ extension DeliveryEventPatterns on DeliveryEvent {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function(String orderId)? getOrderDetails,
-    TResult Function(String id, String paymentMethod, double receivedAmount)?
+    TResult Function(String id, List<Map<String, dynamic>> payments)?
         confirmDelivery,
     required TResult orElse(),
   }) {
@@ -146,8 +146,7 @@ extension DeliveryEventPatterns on DeliveryEvent {
       case _GetOrderDetails() when getOrderDetails != null:
         return getOrderDetails(_that.orderId);
       case _ConfirmDelivery() when confirmDelivery != null:
-        return confirmDelivery(
-            _that.id, _that.paymentMethod, _that.receivedAmount);
+        return confirmDelivery(_that.id, _that.payments);
       case _:
         return orElse();
     }
@@ -169,8 +168,7 @@ extension DeliveryEventPatterns on DeliveryEvent {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function(String orderId) getOrderDetails,
-    required TResult Function(
-            String id, String paymentMethod, double receivedAmount)
+    required TResult Function(String id, List<Map<String, dynamic>> payments)
         confirmDelivery,
   }) {
     final _that = this;
@@ -178,8 +176,7 @@ extension DeliveryEventPatterns on DeliveryEvent {
       case _GetOrderDetails():
         return getOrderDetails(_that.orderId);
       case _ConfirmDelivery():
-        return confirmDelivery(
-            _that.id, _that.paymentMethod, _that.receivedAmount);
+        return confirmDelivery(_that.id, _that.payments);
       case _:
         throw StateError('Unexpected subclass');
     }
@@ -200,7 +197,7 @@ extension DeliveryEventPatterns on DeliveryEvent {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function(String orderId)? getOrderDetails,
-    TResult? Function(String id, String paymentMethod, double receivedAmount)?
+    TResult? Function(String id, List<Map<String, dynamic>> payments)?
         confirmDelivery,
   }) {
     final _that = this;
@@ -208,8 +205,7 @@ extension DeliveryEventPatterns on DeliveryEvent {
       case _GetOrderDetails() when getOrderDetails != null:
         return getOrderDetails(_that.orderId);
       case _ConfirmDelivery() when confirmDelivery != null:
-        return confirmDelivery(
-            _that.id, _that.paymentMethod, _that.receivedAmount);
+        return confirmDelivery(_that.id, _that.payments);
       case _:
         return null;
     }
@@ -284,13 +280,16 @@ class __$GetOrderDetailsCopyWithImpl<$Res>
 
 class _ConfirmDelivery implements DeliveryEvent {
   const _ConfirmDelivery(
-      {required this.id,
-      required this.paymentMethod,
-      required this.receivedAmount});
+      {required this.id, required final List<Map<String, dynamic>> payments})
+      : _payments = payments;
 
   final String id;
-  final String paymentMethod;
-  final double receivedAmount;
+  final List<Map<String, dynamic>> _payments;
+  List<Map<String, dynamic>> get payments {
+    if (_payments is EqualUnmodifiableListView) return _payments;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_payments);
+  }
 
   /// Create a copy of DeliveryEvent
   /// with the given fields replaced by the non-null parameter values.
@@ -305,19 +304,16 @@ class _ConfirmDelivery implements DeliveryEvent {
         (other.runtimeType == runtimeType &&
             other is _ConfirmDelivery &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.paymentMethod, paymentMethod) ||
-                other.paymentMethod == paymentMethod) &&
-            (identical(other.receivedAmount, receivedAmount) ||
-                other.receivedAmount == receivedAmount));
+            const DeepCollectionEquality().equals(other._payments, _payments));
   }
 
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, id, paymentMethod, receivedAmount);
+  int get hashCode => Object.hash(
+      runtimeType, id, const DeepCollectionEquality().hash(_payments));
 
   @override
   String toString() {
-    return 'DeliveryEvent.confirmDelivery(id: $id, paymentMethod: $paymentMethod, receivedAmount: $receivedAmount)';
+    return 'DeliveryEvent.confirmDelivery(id: $id, payments: $payments)';
   }
 }
 
@@ -328,7 +324,7 @@ abstract mixin class _$ConfirmDeliveryCopyWith<$Res>
           _ConfirmDelivery value, $Res Function(_ConfirmDelivery) _then) =
       __$ConfirmDeliveryCopyWithImpl;
   @useResult
-  $Res call({String id, String paymentMethod, double receivedAmount});
+  $Res call({String id, List<Map<String, dynamic>> payments});
 }
 
 /// @nodoc
@@ -344,22 +340,17 @@ class __$ConfirmDeliveryCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   $Res call({
     Object? id = null,
-    Object? paymentMethod = null,
-    Object? receivedAmount = null,
+    Object? payments = null,
   }) {
     return _then(_ConfirmDelivery(
       id: null == id
           ? _self.id
           : id // ignore: cast_nullable_to_non_nullable
               as String,
-      paymentMethod: null == paymentMethod
-          ? _self.paymentMethod
-          : paymentMethod // ignore: cast_nullable_to_non_nullable
-              as String,
-      receivedAmount: null == receivedAmount
-          ? _self.receivedAmount
-          : receivedAmount // ignore: cast_nullable_to_non_nullable
-              as double,
+      payments: null == payments
+          ? _self._payments
+          : payments // ignore: cast_nullable_to_non_nullable
+              as List<Map<String, dynamic>>,
     ));
   }
 }

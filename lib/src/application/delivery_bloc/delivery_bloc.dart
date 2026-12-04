@@ -42,7 +42,7 @@ class DeliveryBloc extends Bloc<DeliveryEvent, DeliveryState> {
       emit(state.copyWith(
         confirmDeliveryStatus: Status.loading(),
       ));
-      var response = await deliveryRepository.confirmDelivery(event.id,event.paymentMethod,event.receivedAmount);
+      var response = await deliveryRepository.confirmDelivery(event.id, event.payments);
       emit(state.copyWith(
           confirmDeliveryStatus: Status.success()));
     } catch (e) {

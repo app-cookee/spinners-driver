@@ -301,7 +301,8 @@ extension OrderEventPatterns on OrderEvent {
     TResult Function(String orderItemId, String bagId)? addBag,
     TResult Function(String bagId, String orderId, String serviceId)?
         createNewBag,
-    TResult Function(int limit, int skip, String? serviceMenuId, String? storeId)?
+    TResult Function(
+            int limit, int skip, String? serviceMenuId, String? storeId)?
         getServicesList,
     TResult Function(String orderItemId, String bagId)?
         updateScannedBagsLocally,
@@ -362,7 +363,8 @@ extension OrderEventPatterns on OrderEvent {
       case _CreateNewBag() when createNewBag != null:
         return createNewBag(_that.bagId, _that.orderId, _that.serviceId);
       case _GetServicesList() when getServicesList != null:
-        return getServicesList(_that.limit, _that.skip, _that.serviceMenuId, _that.storeId);
+        return getServicesList(
+            _that.limit, _that.skip, _that.serviceMenuId, _that.storeId);
       case _UpdateScannedBagsLocally() when updateScannedBagsLocally != null:
         return updateScannedBagsLocally(_that.orderItemId, _that.bagId);
       case _UpdateScannedBagsForNewBag()
@@ -434,7 +436,8 @@ extension OrderEventPatterns on OrderEvent {
     required TResult Function(String orderItemId, String bagId) addBag,
     required TResult Function(String bagId, String orderId, String serviceId)
         createNewBag,
-    required TResult Function(int limit, int skip, String? serviceMenuId, String? storeId)
+    required TResult Function(
+            int limit, int skip, String? serviceMenuId, String? storeId)
         getServicesList,
     required TResult Function(String orderItemId, String bagId)
         updateScannedBagsLocally,
@@ -494,7 +497,8 @@ extension OrderEventPatterns on OrderEvent {
       case _CreateNewBag():
         return createNewBag(_that.bagId, _that.orderId, _that.serviceId);
       case _GetServicesList():
-        return getServicesList(_that.limit, _that.skip, _that.serviceMenuId, _that.storeId);
+        return getServicesList(
+            _that.limit, _that.skip, _that.serviceMenuId, _that.storeId);
       case _UpdateScannedBagsLocally():
         return updateScannedBagsLocally(_that.orderItemId, _that.bagId);
       case _UpdateScannedBagsForNewBag():
@@ -563,7 +567,8 @@ extension OrderEventPatterns on OrderEvent {
     TResult? Function(String orderItemId, String bagId)? addBag,
     TResult? Function(String bagId, String orderId, String serviceId)?
         createNewBag,
-    TResult? Function(int limit, int skip, String? serviceMenuId, String? storeId)?
+    TResult? Function(
+            int limit, int skip, String? serviceMenuId, String? storeId)?
         getServicesList,
     TResult? Function(String orderItemId, String bagId)?
         updateScannedBagsLocally,
@@ -623,7 +628,8 @@ extension OrderEventPatterns on OrderEvent {
       case _CreateNewBag() when createNewBag != null:
         return createNewBag(_that.bagId, _that.orderId, _that.serviceId);
       case _GetServicesList() when getServicesList != null:
-        return getServicesList(_that.limit, _that.skip, _that.serviceMenuId, _that.storeId);
+        return getServicesList(
+            _that.limit, _that.skip, _that.serviceMenuId, _that.storeId);
       case _UpdateScannedBagsLocally() when updateScannedBagsLocally != null:
         return updateScannedBagsLocally(_that.orderItemId, _that.bagId);
       case _UpdateScannedBagsForNewBag()
@@ -1234,7 +1240,10 @@ class __$CreateNewBagCopyWithImpl<$Res>
 
 class _GetServicesList implements OrderEvent {
   const _GetServicesList(
-      {required this.limit, required this.skip, this.serviceMenuId, this.storeId});
+      {required this.limit,
+      required this.skip,
+      this.serviceMenuId,
+      this.storeId});
 
   final int limit;
   final int skip;
@@ -1261,7 +1270,8 @@ class _GetServicesList implements OrderEvent {
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, limit, skip, serviceMenuId, storeId);
+  int get hashCode =>
+      Object.hash(runtimeType, limit, skip, serviceMenuId, storeId);
 
   @override
   String toString() {

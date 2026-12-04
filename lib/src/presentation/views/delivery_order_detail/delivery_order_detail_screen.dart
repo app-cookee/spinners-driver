@@ -443,6 +443,14 @@ class _DeliveryOrderDetailScreenState extends State<DeliveryOrderDetailScreen> {
           if (totalAmount > 0 && isCompleted == false)
             PrimaryButtonWidget(
                 onPressed: () {
+                  final double totalBillAmount =
+                      ((double.tryParse(state.orderDetails.totalAmount) ??
+                                  0.0) -
+                              (double.tryParse(state.orderDetails.discount) ??
+                                  0.0)) +
+                          (double.tryParse(
+                                  state.orderDetails.vats?.vatAmount ?? '0.0') ??
+                              0.0);
                   showModalBottomSheet(
                     context: context,
                     isScrollControlled: true,
@@ -457,12 +465,17 @@ class _DeliveryOrderDetailScreenState extends State<DeliveryOrderDetailScreen> {
                       child: DeliveryConfirmBottomsheet(
                         orderId: orderId,
                         totalCollected: totalAmount,
+                        totalBillAmount: totalBillAmount,
                         orderRefId: refID,
                       ),
                     ),
                   );
                 },
-                text: "Receive Amount",
+                text: "Confirm Delivery & Payment",
+                style: AppTypography.sfProRoundedSemiBold.copyWith(
+                  color: AppColors.white,
+                  fontSize: 13.sp,
+                ),
                 leadingIcon: Row(
                   children: [
                     Text(
@@ -519,8 +532,7 @@ class _DeliveryOrderDetailScreenState extends State<DeliveryOrderDetailScreen> {
                       context.read<DeliveryBloc>().add(
                           DeliveryEvent.confirmDelivery(
                               id: orderId,
-                              paymentMethod: 'cod',
-                              receivedAmount: 0));
+                              payments: const []));
                     },
                     text: "Confirm Delivery",
                   );

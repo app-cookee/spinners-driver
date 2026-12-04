@@ -31,12 +31,11 @@ class DeliveryRepositoryImplementation implements DeliveryRepository {
   }
   
   @override
-  Future<String> confirmDelivery(String id, String paymentMethod, double receivedAmount) async {
+  Future<String> confirmDelivery(String id, List<Map<String, dynamic>> payments) async {
     try {
       final Map<String, dynamic> data = {
         "id": id,
-        "paymentMethod": paymentMethod,
-        "receivedAmount": receivedAmount,
+        if (payments.isNotEmpty) "payments": payments,
       };
       var response = await api.profile
           .post(ApiEndpoints().confirmDelivered, data: data);

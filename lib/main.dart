@@ -14,7 +14,7 @@ void main() async {
 
 
   /// Configure environment [staging, production, qa]
-  EnvConfiguration().init(Env.production);
+  EnvConfiguration().init(Env.staging);
 
   ///Device orientation
   await SystemChrome.setPreferredOrientations(
