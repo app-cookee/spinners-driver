@@ -140,7 +140,7 @@ class _OrderDetailScreenState extends State<OrderDetailScreen> {
                                           ? _calculatePickupTime(state)
                                           : _calculatePickupTime(state),
                                   address: formatAddress(
-                                      "${state.orderDetails.selectedAddress.houseNumber}\n${state.orderDetails.selectedAddress.place}"),
+                                      "${state.orderDetails.selectedAddress.houseNumber}\n${state.orderDetails.selectedAddress.place}\n${state.orderDetails.selectedAddress.name}"),
                                   status: state.orderDetails.status,
                                   onNavigateTap: () {
                                     final lat = state

@@ -471,7 +471,7 @@ class _DeliveryOrderDetailScreenState extends State<DeliveryOrderDetailScreen> {
                     ),
                   );
                 },
-                text: "Confirm Delivery & Payment",
+                text: "Complete Delivery",
                 style: AppTypography.sfProRoundedSemiBold.copyWith(
                   color: AppColors.white,
                   fontSize: 13.sp,
@@ -619,7 +619,8 @@ class _DeliveryOrderDetailScreenState extends State<DeliveryOrderDetailScreen> {
               isActuallyCompleted: isStatusCompleted('delivered'),
               statusHistory: state.orderDetails.statusHistory,
               statusKey: 'delivered',
-              deliveryLocation: formatAddress("${state.orderDetails.selectedAddress?.houseNumber}\n${state.orderDetails.selectedAddress?.place}"),
+              deliveryLocation: formatAddress(
+                  "${state.orderDetails.selectedAddress?.houseNumber ?? ''}\n${state.orderDetails.selectedAddress?.place ?? ''}\n${state.orderDetails.selectedAddress?.name ?? ''}"),
             ),
           ],
         ),
